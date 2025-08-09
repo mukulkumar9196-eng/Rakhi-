@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Raksha Bandhan - Mikku & Sisters</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at center, #ffebf0, #ffd1dc, #ffb3c6);
+        overflow: hidden;
+    }
+    /* Opening screen */
+    #startScreen {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(135deg, #ff99cc, #ffccff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 10;
+        color: white;
+        text-align: center;
+    }
+    #startScreen h1 {
+        font-size: 2.5em;
+        animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #fff, 0 0 20px pink; }
+        to { text-shadow: 0 0 20px yellow, 0 0 30px orange; }
+    }
+    #startBtn {
+        margin-top: 20px;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 30px;
+        background: #ff6699;
+        color: white;
+        cursor: pointer;
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    /* Main content */
+    #mainContent {
+        display: none;
+        text-align: center;
+        padding-top: 50px;
+        position: relative;
+        z-index: 1;
+    }
+    h2 {
+        font-size: 2.2em;
+        color: #ff0066;
+        text-shadow: 2px 2px white;
+    }
+    .photo-frame {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 30px auto;
+        border: 8px solid #fff4e6;
+        box-shadow: 0 0 30px rgba(255,0,102,0.5);
+    }
+    .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Falling flowers */
+    .flower {
+        position: absolute;
+        top: -50px;
+        font-size: 24px;
+        animation: fall linear forwards;
+    }
+    @keyframes fall {
+        to { transform: translateY(110vh) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- Opening screen -->
+<div id="startScreen">
+    <h1>💖 Happy Raksha Bandhan 💖</h1>
+    <button id="startBtn">Click to Open</button>
+</div>
+
+<!-- Main content -->
+<div id="mainContent">
+    <h2>🌸 Mikku & His Lovely Sisters 🌸</h2>
+    <div class="photo-frame">
+        <img id="sisterPhoto" src="shilpi.jpg" alt="Sister">
+    </div>
+    <h3 id="sisterName">Shilpi Di</h3>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="rakhi-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const sisters = [
+        {name: "Shilpi Di", photo: "shilpi.jpg"},
+        {name: "Shalu Di", photo: "shalu.jpg"},
+        {name: "Silky Di", photo: "silky.jpg"},
+        {name: "Bholi Di", photo: "bholi.jpg"},
+        {name: "Tanu Di", photo: "tanu.jpg"},
+        {name: "Richa Di", photo: "richa.jpg"},
+        {name: "Shweta Di", photo: "shweta.jpg"},
+        {name: "Didi", photo: "didi.jpg"}
+    ];
+    let currentIndex = 0;
+
+    // Open button
+    document.getElementById("startBtn").addEventListener("click", () => {
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        document.getElementById("bgMusic").play();
+        startSlideshow();
+        createFlowers();
+    });
+
+    // Slideshow function
+    function startSlideshow() {
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % sisters.length;
+            document.getElementById("sisterPhoto").src = sisters[currentIndex].photo;
+            document.getElementById("sisterName").textContent = sisters[currentIndex].name;
+        }, 3000);
+    }
+
+    // Falling flowers
+    function createFlowers() {
+        setInterval(() => {
+            const flower = document.createElement("div");
+            flower.className = "flower";
+            flower.style.left = Math.random() * 100 + "vw";
+            flower.style.animationDuration = (3 + Math.random() * 3) + "s";
+            flower.innerHTML = "🌸";
+            document.body.appendChild(flower);
+            setTimeout(() => flower.remove(), 6000);
+        }, 300);
+    }
+</script>
+</body>
+</html>
